@@ -8,7 +8,7 @@ set -e
 
 PEBBLE="${PEBBLE:-$(command -v pebble)}"
 SETTINGS_DIR=~/Brolly_v2.0.0/settings
-PAGES_DIR=~/Test_Brolly_v2_Settings
+PAGES_DIR=~/CDXBROLLYSETTINGS
 
 # ── 1. Bump minor version in package.json ─────────────────────────────────────
 python3 - <<'PYEOF'

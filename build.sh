@@ -2,13 +2,13 @@
 # Brolly build + publish script
 # Builds .pbw, builds settings page, pushes both.
 # NOTE: Pebble SDK requires patch version = 0, so we increment the MINOR.
-# Versions: 2.0.0 -> 2.1.0 -> 2.2.0 -> 2.3.0 etc.
+# Versions: 2.51.0 -> 2.52.0 -> 2.53.0 etc.
 # Settings page uses its own v2.1.X versioning — do NOT overwrite with watchface version.
 set -e
 
-PEBBLE=~/.local/share/uv/tools/pebble-tool/bin/pebble
+PEBBLE="${PEBBLE:-$(command -v pebble)}"
 SETTINGS_DIR=~/Brolly_v2.0.0/settings
-PAGES_DIR=~/Test_Brolly_v2_Settings
+PAGES_DIR=~/CDXBROLLYSETTINGS
 
 # ── 1. Bump minor version in package.json ─────────────────────────────────────
 python3 - <<'PYEOF'
@@ -28,12 +28,13 @@ print('Version bumped to: ' + new_ver)
 PYEOF
 
 VERSION=$(python3 -c "import json; print(json.load(open('package.json'))['version'])")
-PBW_NAME="Brolly V${VERSION}.pbw"
+PBW_NAME="Brolly_v${VERSION}.pbw"
 
 # ── 2. Build .pbw ─────────────────────────────────────────────────────────────
 echo "Building: ${PBW_NAME}"
-$PEBBLE build
-cp "build/Brolly_v2.0.0.pbw" "build/${PBW_NAME}"
+"$PEBBLE" clean
+"$PEBBLE" build
+cp "build/CDXBROLLY.pbw" "build/${PBW_NAME}"
 echo "Built: build/${PBW_NAME}"
 
 # ── 3. Build and publish settings page ────────────────────────────────────────

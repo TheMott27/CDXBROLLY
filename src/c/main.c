@@ -876,8 +876,10 @@ static void bg_layer_update(Layer *layer, GContext *ctx) {
       num_draw_color = (s_settings.icon_color_mode == 2) 
         ? MONO_COLOR(s_rainbow_colors[h]) : MONO_COLOR(s_settings.number_color);
       graphics_context_set_text_color(ctx, num_draw_color);
-      graphics_draw_text(ctx, s_num_strings[h], num_font, text_rect,
-                         GTextOverflowModeWordWrap, GTextAlignmentLeft, NULL);
+      if (h != 0) {
+        graphics_draw_text(ctx, s_num_strings[h], num_font, text_rect,
+                           GTextOverflowModeWordWrap, GTextAlignmentLeft, NULL);
+      }
 
       // Icon position: adjacent to number with 4px gap
       int iox, ioy;
@@ -1124,8 +1126,10 @@ static void bg_layer_update(Layer *layer, GContext *ctx) {
         num_draw_color = MONO_COLOR(s_settings.number_color);
       }
       graphics_context_set_text_color(ctx, num_draw_color);
-      graphics_draw_text(ctx, s_num_strings[h], num_font, text_rect,
-                         GTextOverflowModeWordWrap, GTextAlignmentLeft, NULL);
+      if (h != 0) {
+        graphics_draw_text(ctx, s_num_strings[h], num_font, text_rect,
+                           GTextOverflowModeWordWrap, GTextAlignmentLeft, NULL);
+      }
     }
   }
 }

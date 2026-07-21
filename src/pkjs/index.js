@@ -556,7 +556,7 @@ Pebble.addEventListener('appmessage', function(e) {
 });
 
 Pebble.addEventListener('showConfiguration', function(e) {
-  var configUrl = 'https://themott27.github.io/Test_Brolly_v2_Settings/?v=' + Date.now();
+  var configUrl = 'https://themott27.github.io/CDXBROLLY/indexSETTINGS.html?v=' + Date.now();
   Pebble.openURL(configUrl);
 });
 
